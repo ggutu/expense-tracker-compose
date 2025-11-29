@@ -6,12 +6,16 @@ services:
          VITE_API_BASE_URL: "http://localhost:8080/api"
     ports:
       - 8081:80
+    restart: unless-stopped 
+    depends_on: # Ensure the backend starts before the frontend
+      - db       
   backend:
     build: ./backend 
     ports:
       - 8080:5001
     environment:
        DATABASE_HOST: db
+    restart: unless-stopped  
   db: 
     image: postgres:17
     volumes: 
@@ -21,6 +25,7 @@ services:
        POSTGRES_PASSWORD: top-secret
        POSTGRES_DB: expense_tracker
        POSTGRES_USER: expense_tracker
+    restart: unless-stopped # Automatically restart the database unless stopped manually
 volumes: 
     db-vol:
         
